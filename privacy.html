@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>プライバシーポリシー – DateLog（デート記録）</title>
+  <style>
+    :root {
+      --bg:      #F6F1E7;
+      --surface: #EFE7D8;
+      --border:  #E0D6C3;
+      --text:    #2B2622;
+      --muted:   #6F665C;
+      --accent:  #C8402A;
+      --accent-h:#A2321F;
+      --r:       16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:      #1A1714;
+        --surface: #26221E;
+        --border:  #38322C;
+        --text:    #F3EEE6;
+        --muted:   #A89F94;
+        --accent:  #E0634B;
+        --accent-h:#F08A75;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-h); }
+    nav {
+      position: sticky; top: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex; align-items: center;
+      height: 52px; z-index: 100;
+    }
+    .nav-brand { font-size: 17px; font-weight: 700; color: var(--text); }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; width: 100%; }
+    h1 { font-size: 32px; font-weight: 800; margin-bottom: 6px; }
+    .updated { font-size: 13px; color: var(--muted); margin-bottom: 40px; }
+    h2 {
+      font-size: 19px; font-weight: 700;
+      margin: 36px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { font-size: 15px; line-height: 1.75; margin-bottom: 12px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    li { font-size: 15px; line-height: 1.75; margin-bottom: 4px; }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 18px 22px;
+      margin: 20px 0;
+    }
+    .callout p { margin-bottom: 0; }
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 24px; text-align: center;
+    }
+    .copy { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">DateLog（デート記録）</span>
+</nav>
+
+<main>
+  <h1>プライバシーポリシー</h1>
+  <p class="updated">最終更新日：2026年12月8日</p>
+
+  <h2>1. はじめに</h2>
+  <p>DateLog（デート記録。以下「このアプリ」）は、ふたりのデートを地図に記録するアプリです。このページは、TestFlight で配布している試験版（β1）での情報の扱いを説明します。</p>
+
+  <h2>2. 集める情報</h2>
+  <p>開発者は、このアプリを通じて利用者の情報を集めません。アカウントの登録・ログインはなく、開発者のサーバーへ情報を送る仕組みもありません。広告やトラッキングもしていません。</p>
+
+  <h2>3. 端末の中だけで扱うもの</h2>
+  <ul>
+    <li><strong>選んだ写真</strong>：撮影日時と撮影場所を読み取ります。写真そのものは端末の外に送りません。</li>
+    <li><strong>レシートの画像と、そこから読み取った文字</strong>：文字の読み取りは端末の中で行います。画像は端末の外に送りません。</li>
+    <li><strong>記録と設定</strong>：店・日時・金額・人数・メモなどの記録と、アプリの設定。</li>
+  </ul>
+  <div class="callout">
+    <p>これらは端末の中に保存され、アプリを削除すると消えます。</p>
+  </div>
+
+  <h2>4. Apple のサービスに送るもの</h2>
+  <p>地図の表示と店の検索に、Apple の地図サービス（MapKit）を使います。店の候補を探すときに、写真やレシートの場所の近くの範囲、レシートの店名や住所が Apple に送られます。これらは <a href="https://www.apple.com/jp/legal/privacy/" target="_blank" rel="noopener">Apple のプライバシーポリシー</a>に従って扱われ、開発者は受け取りません。</p>
+
+  <h2>5. TestFlight について</h2>
+  <p>TestFlight で試験版を使うと、Apple がクラッシュの情報や利用状況などを集め、開発者に共有することがあります。また、TestFlight から送っていただいたスクリーンショットやコメントは、開発者が受け取ります。詳しくは <a href="https://www.apple.com/jp/legal/privacy/" target="_blank" rel="noopener">Apple のプライバシーポリシー</a>と TestFlight の説明をご覧ください。</p>
+
+  <h2>6. 今後の変更</h2>
+  <p>今後の版でパートナーとの記録の共有を入れるときは、送る情報とその扱いを書き加え、このページを改訂します。</p>
+
+  <h2>7. お問い合わせ</h2>
+  <p><a href="mailto:yasuryuu007@gmail.com">yasuryuu007@gmail.com</a></p>
+</main>
+
+<footer>
+  <p class="copy">© 2026 DateLog</p>
+</footer>
+
+</body>
+</html>
