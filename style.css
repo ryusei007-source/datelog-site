@@ -1,0 +1,101 @@
+/* DateLog の公開用ページ（プライバシーポリシー・お問い合わせ）の見た目。
+   アプリの Theme.swift と同じ色・余白・角丸にする（D-149）。外のフォントや読み込みは使わない（通信先を増やさない） */
+:root {
+  --paper: #F6F3EE;   /* Theme.paper */
+  --surface: #FFFFFF; /* Theme.surface */
+  --ink: #1A1A1A;     /* Theme.ink */
+  --sub-ink: #6B6B6B; /* Theme.subInk */
+  --rule: #E4DED5;    /* Theme.rule */
+  --shu: #C03D28;     /* Theme.shu（アクセントは朱1色だけ） */
+  --gutter: 20px;     /* Theme.gutter */
+  --radius: 12px;     /* Theme.radius */
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121212; --surface: #1C1C1E; --ink: #F2F2F2;
+    --sub-ink: #9A9A9A; --rule: #2C2C2E; --shu: #E0573F;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  /* 本文はアプリと同じゴシック（システムの文字）。文字の大きさ設定に合わせる */
+  font: -apple-system-body;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+@supports (font: -apple-system-body) { body { font: -apple-system-body; font-family: -apple-system, "Hiragino Sans", sans-serif; line-height: 1.8; } }
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(var(--gutter) * 2) var(--gutter) calc(var(--gutter) * 3);
+}
+header { margin-bottom: 32px; }
+.app { color: var(--sub-ink); font-size: 0.8125em; letter-spacing: 0.08em; margin: 0 0 8px; }
+/* 見出しはアプリの明朝（HiraMinProN-W6） */
+h1, h2 {
+  font-family: "Hiragino Mincho ProN", "HiraMinProN-W6", "Yu Mincho", "Noto Serif JP", serif;
+  font-weight: 600;
+  line-height: 1.4;
+}
+h1 { font-size: 1.75em; margin: 0; }
+h2 { font-size: 1.1875em; margin: 40px 0 12px; padding-top: 24px; border-top: 1px solid var(--rule); }
+p, ul, ol { margin: 0 0 16px; }
+ul, ol { padding-left: 1.4em; }
+li { margin-bottom: 6px; }
+.meta { color: var(--sub-ink); font-size: 0.875em; margin-top: 12px; }
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* 押せる物は 44pt 以上（DESIGN.md） */
+.button {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 12px 20px;
+  background: var(--ink); color: var(--paper);
+  border-radius: var(--radius);
+  text-decoration: none; font-weight: 600;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: var(--gutter);
+  margin: 0 0 16px;
+}
+/* 項目名を上、値を下に（長い値が変な所で折り返さないように） */
+dl { margin: 0 0 16px; }
+.card > dl:last-child, dl.card { margin-bottom: 16px; }
+dt { color: var(--sub-ink); font-size: 0.8125em; }
+dd { margin: 0 0 12px; }
+dd:last-child { margin-bottom: 0; }
+.card > :last-child { margin-bottom: 0; }
+.card dl + .button { margin-top: 20px; }
+/* 書き手が埋める所（公開前に消える）。朱の点線で目立たせる */
+.todo {
+  border: 1px dashed var(--shu);
+  border-radius: var(--radius);
+  padding: 16px var(--gutter);
+  color: var(--sub-ink);
+  margin: 0 0 16px;
+}
+.todo strong, .fill { color: var(--shu); font-weight: 600; }
+.fill { white-space: nowrap; }
+nav.links { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); display: flex; gap: 24px; flex-wrap: wrap; }
+nav.links a { display: inline-flex; align-items: center; min-height: 44px; }
+footer { color: var(--sub-ink); font-size: 0.8125em; margin-top: 16px; }
+
+/* プライバシーポリシーの表。iPhone の幅では列を並べると読めないので、1行を1つのまとまりにして縦に並べる */
+.table { margin: 0 0 16px; }
+table, thead, tbody, tr, td { display: block; }
+table { border-top: 1px solid var(--rule); }
+thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } /* 見出しは読み上げ用に残す */
+tr { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+td { padding: 2px 0; }
+td:first-child { font-weight: 600; }
+td + td::before { content: attr(data-label) "："; color: var(--sub-ink); font-size: 0.8125em; }
